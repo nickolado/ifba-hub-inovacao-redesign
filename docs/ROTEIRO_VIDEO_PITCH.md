@@ -29,7 +29,8 @@
 **O que mostrar na tela:** Mostrar rapidamente um print da Etapa 2 (`evidencias/etapa2_desktop_1366x768.png`) e alternar para a **Aba 2** (`http://127.0.0.1:8000/`). Pressionar `Tab` no topo para mostrar os links de salto aparecendo!
 
 **Fala sugerida:**
-> "Na Etapa 2, construímos o primeiro protótipo funcional parcial, que já trouxe avanços importantes, mas ainda deixou pendências críticas: a lista pesquisável de campi, a consolidação editorial das notícias, a hierarquia de títulos onde um `h2` vinha antes do `h1`, duplicidades de links no diretório e a ausência do VLibras.  
+> "Antes de mostrar o redesign, vale um contexto técnico importante: o portal atual do IFBA utiliza o **Portal Padrão / IDG 1.0** no CMS **Plone**, um padrão federal legado de cerca de 2014 — por isso vemos o menu lateral extenso, componentes engessados e o rodapé que desaparece no celular. No nosso projeto, preservamos a identidade institucional do IFBA, mas evoluímos a arquitetura e os componentes para os princípios do **Design System Gov.br** atual (`gov.br/ds`) aliado à **WCAG 2.2**.  
+> Na Etapa 2, construímos o primeiro protótipo funcional parcial, que já trouxe avanços importantes, mas ainda deixou pendências críticas: a lista pesquisável de campi, a consolidação editorial das notícias, a hierarquia de títulos onde um `h2` vinha antes do `h1`, duplicidades de links no diretório e a ausência do VLibras.  
 > Aqui na tela está a nossa **versão final do Projeto Web — Etapa 3**, resolvendo todos os **16 problemas**.  
 > Começando pelo **Design de Navegação**:  
 > - Logo ao pressionar `Tab`, aparecem **4 links de salto** — conteúdo, menu, busca e rodapé — que funcionam tanto no desktop quanto no celular (P-03).  
