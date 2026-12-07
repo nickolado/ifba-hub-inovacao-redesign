@@ -1,0 +1,150 @@
+{
+  "etapa2": {
+    "name": "Etapa 2 (Protótipo Inicial)",
+    "summary": {
+      "title": "IFBA — Instituto Federal da Bahia",
+      "headingCounts": {
+        "H2": 7,
+        "H1": 1,
+        "H3": 5
+      },
+      "firstHeading": {
+        "tag": "H2",
+        "text": "Acesso rápido"
+      },
+      "totalImages": 13,
+      "brokenImgs": [
+        "assets/7eb570e8-5445-40d1-9550-8ccb26243232.png",
+        "assets/6b60c9e0-131f-41c0-880a-e270e1563249.png",
+        "assets/8ac7e843-f6a4-4ee9-9c4c-67b291f2f962.jpeg"
+      ],
+      "missingAlt": [],
+      "filenameAlt": [],
+      "totalLinks": 222,
+      "emptyLinks": [],
+      "genericLinks": [],
+      "urlLinks": [],
+      "visibleFocusables": 240,
+      "tabStops": {
+        "T1_processosSeletivos": 9,
+        "T2_licenciatura": 35,
+        "T3_campi": 10,
+        "T5_suap": 14
+      },
+      "suapFooterBad": 0,
+      "vlibrasPresent": false
+    },
+    "overflow": {
+      "360x800": {
+        "scrollWidth": 360,
+        "innerWidth": 360,
+        "overflowPx": 0,
+        "footerLinksVisible": 9
+      },
+      "390x844": {
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "overflowPx": 0,
+        "footerLinksVisible": 9
+      },
+      "768x900": {
+        "scrollWidth": 768,
+        "innerWidth": 768,
+        "overflowPx": 0,
+        "footerLinksVisible": 9
+      },
+      "1366x768": {
+        "scrollWidth": 1351,
+        "innerWidth": 1366,
+        "overflowPx": 0,
+        "footerLinksVisible": 9
+      }
+    }
+  },
+  "etapa3": {
+    "name": "Etapa 3 (Redesign Completo)",
+    "summary": {
+      "title": "Portal IFBA — Instituto Federal da Bahia",
+      "headingCounts": {
+        "H1": 1,
+        "H2": 9,
+        "H3": 74
+      },
+      "firstHeading": {
+        "tag": "H1",
+        "text": "O que você procura no IFBA?"
+      },
+      "totalImages": 27,
+      "brokenImgs": [
+        "assets/banner-congresso-pesquisa.png",
+        "assets/banner-avaliacao-desempenho.png",
+        "assets/banner-censo-2026.jpeg"
+      ],
+      "missingAlt": [],
+      "filenameAlt": [],
+      "totalLinks": 178,
+      "emptyLinks": [],
+      "genericLinks": [],
+      "urlLinks": [],
+      "visibleFocusables": 191,
+      "tabStops": {
+        "T1_processosSeletivos": 15,
+        "T2_licenciatura": 25,
+        "T3_campi": 15,
+        "T5_suap": 27
+      },
+      "suapFooterBad": 0,
+      "vlibrasPresent": true
+    },
+    "overflow": {
+      "360x800": {
+        "scrollWidth": 360,
+        "innerWidth": 360,
+        "overflowPx": 0,
+        "footerLinksVisible": 18
+      },
+      "390x844": {
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "overflowPx": 0,
+        "footerLinksVisible": 18
+      },
+      "768x900": {
+        "scrollWidth": 768,
+        "innerWidth": 768,
+        "overflowPx": 0,
+        "footerLinksVisible": 18
+      },
+      "1366x768": {
+        "scrollWidth": 1351,
+        "innerWidth": 1366,
+        "overflowPx": 0,
+        "footerLinksVisible": 18
+      }
+    }
+  },
+  "interactions": {
+    "storyboard2_jacobina": {
+      "campusCountText": "Exibindo 1 unidade (de 23 unidades do IFBA) para \"Jacobina\".",
+      "visibleCampi": [
+        "Campus Jacobina"
+      ]
+    },
+    "p13_carouselPause": {
+      "initialPause": "false",
+      "afterPause": "true",
+      "pauseLabel": "Retomar rotação"
+    },
+    "p06_editorialNoticesCount": 4,
+    "p14_highContrast": {
+      "contrastPressed": "true",
+      "contrastBg": "rgb(0, 0, 0)"
+    }
+  },
+  "mobileMenu": {
+    "visible": true,
+    "before": "false",
+    "after": "true",
+    "navOpen": true
+  }
+}

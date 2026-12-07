@@ -1,0 +1,61 @@
+{
+  "etapa2_desktop": {
+    "scores": {
+      "performance": 93,
+      "accessibility": 100,
+      "bestPractices": 92,
+      "seo": 100
+    },
+    "a11yFailed": [
+      {
+        "id": "label-content-name-mismatch",
+        "title": "Elements with visible text labels do not have matching accessible names.",
+        "score": 0
+      }
+    ],
+    "bpFailed": [
+      {
+        "id": "errors-in-console",
+        "title": "Browser errors were logged to the console",
+        "score": 0
+      },
+      {
+        "id": "image-size-responsive",
+        "title": "Serves images with low resolution",
+        "score": 0
+      }
+    ]
+  },
+  "etapa3_desktop": {
+    "scores": {
+      "performance": 95,
+      "accessibility": 100,
+      "bestPractices": 96,
+      "seo": 100
+    },
+    "a11yFailed": [],
+    "bpFailed": [
+      {
+        "id": "image-aspect-ratio",
+        "title": "Displays images with incorrect aspect ratio",
+        "score": 0
+      }
+    ]
+  },
+  "etapa3_mobile": {
+    "scores": {
+      "performance": 84,
+      "accessibility": 100,
+      "bestPractices": 96,
+      "seo": 100
+    },
+    "a11yFailed": [],
+    "bpFailed": [
+      {
+        "id": "image-aspect-ratio",
+        "title": "Displays images with incorrect aspect ratio",
+        "score": 0
+      }
+    ]
+  }
+}

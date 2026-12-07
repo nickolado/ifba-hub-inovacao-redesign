@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Redesign acessível e responsivo da página inicial do Instituto Federal de Educação, Ciência e Tecnologia da Bahia (IFBA), centrado nas tarefas de estudantes, servidores e comunidade.">
+  <meta name="theme-color" content="#0b5d33">
+  <title>Portal IFBA — Instituto Federal da Bahia</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body id="topo">
+  <!-- Links de salto acessíveis em desktop e dispositivos móveis (P-03) -->
+  <nav class="skip-links" aria-label="Atalhos de navegação rápida">
+    <a class="skip-link" href="#conteudo">Ir para o conteúdo principal</a>
+    <a class="skip-link" href="#navegacao-principal">Ir para o menu principal</a>
+    <a class="skip-link" href="#busca">Ir para a busca</a>
+    <a class="skip-link" href="#rodape">Ir para o rodapé</a>
+  </nav>
+
+  <!-- Barra institucional de governo e ferramentas de acessibilidade (P-03, P-14, P-15) -->
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <div class="gov-links">
+        <a href="https://www.gov.br/pt-br">Governo Federal</a>
+        <span class="utility-sep" aria-hidden="true">|</span>
+        <a href="https://www.gov.br/mec/pt-br">Ministério da Educação</a>
+      </div>
+      <div class="a11y-tools" role="region" aria-label="Ferramentas de acessibilidade">
+        <a href="https://portal.ifba.edu.br/acessibilidade">Acessibilidade</a>
+        <a href="#diretorio">Mapa de serviços</a>
+        <a href="https://www.gov.br/governodigital/pt-br/acessibilidade-e-usuario/vlibras" id="vlibras-info-link">VLibras</a>
+        <div class="font-controls" role="group" aria-label="Tamanho da fonte">
+          <button type="button" id="font-decrease" aria-label="A- Diminuir tamanho do texto" title="Diminuir texto">A-</button>
+          <button type="button" id="font-reset" aria-label="A Restaurar tamanho padrão do texto" title="Texto padrão">A</button>
+          <button type="button" id="font-increase" aria-label="A+ Aumentar tamanho do texto" title="Aumentar texto">A+</button>
+        </div>
+        <button type="button" id="contrast-toggle" class="contrast-btn" aria-pressed="false">
+          Alto contraste
+        </button>
+      </div>
+    </div>
+    <p id="a11y-status" class="sr-only" aria-live="polite"></p>
+  </div>
+
+  <!-- Cabeçalho principal simplificado com busca em destaque e menu por tarefa (P-01, P-03) -->
+  <header class="site-header">
+    <div class="container header-main">
+      <a class="brand" href="#topo">
+        <span class="brand-mark" aria-hidden="true">
+          <i></i><i></i><i></i>
+          <i></i><i></i><i></i>
+          <i></i><i></i><i></i>
+        </span>
+        <span class="brand-text">
+          <strong>IFBA</strong>
+          <small>Instituto Federal da Bahia</small>
+        </span>
+        <span class="sr-only"> — Página inicial</span>
+      </a>
+
+      <form class="search-form" action="https://portal.ifba.edu.br/@@busca" method="get" role="search" aria-label="Busca no portal do IFBA">
+        <label class="sr-only" for="busca">Buscar no portal do IFBA</label>
+        <input
+          type="search"
+          id="busca"
+          name="SearchableText"
+          placeholder="Buscar cursos, processos seletivos, campi ou serviços..."
+          autocomplete="off"
+          required
+        >
+        <button type="submit">Buscar</button>
+      </form>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-controls="navegacao-principal"
+        aria-expanded="false"
+      >
+        <span class="menu-toggle-icon" aria-hidden="true">☰</span>
+        <span>Menu</span>
+      </button>
+    </div>
+
+    <nav class="primary-nav" id="navegacao-principal" aria-label="Navegação principal por tarefa">
+      <div class="container nav-list-wrap">
+        <ul class="nav-list">
+          <li><a href="#processos-seletivos">Processos seletivos</a></li>
+          <li><a href="#cursos">Cursos</a></li>
+          <li><a href="#campi">Campi</a></li>
+          <li><a href="#servicos">Serviços e sistemas</a></li>
+          <li><a href="#noticias">Notícias e avisos</a></li>
+          <li><a href="#transparencia">Documentos e transparência</a></li>
+          <li><a href="https://portal.ifba.edu.br/acesso-a-informacao/institucional/">Institucional</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+    <!-- 1. Primeira tela orientada a tarefas: H1 único + Bloco "O que você procura?" (P-02, P-07) -->
+    <section class="hero-section" id="o-que-procura" aria-labelledby="titulo-principal">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-intro">
+            <p class="eyebrow">Educação pública, gratuita e de qualidade na Bahia</p>
+            <h1 id="titulo-principal">O que você procura no IFBA?</h1>
+            <p class="hero-lead">
+              Acesse diretamente processos seletivos abertos, modalidades de cursos, lista de campi por cidade e os principais sistemas institucionais.
+            </p>
+          </div>
+          <div class="hero-visual">
+            <img
+              src="assets/reitoria.jpg"
+              alt=""
+              width="640"
+              height="360"
+              fetchpriority="high"
+            >
+          </div>
+        </div>
+
+        <!-- 4 tarefas centrais logo na primeira tela (P-02) -->
+        <ul class="task-cards" aria-label="Tarefas principais do portal">
+          <li>
+            <a class="task-card task-card-highlight" href="#processos-seletivos">
+              <span class="task-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              </span>
+              <span class="task-body">
+                <strong>Processos seletivos</strong>
+                <span class="task-desc">Ingresso 2026, SISU e editais abertos com prazos</span>
+              </span>
+            </a>
+          </li>
+
+          <li>
+            <a class="task-card" href="#cursos">
+              <span class="task-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5-10-5Z"/><path d="M6 11v5c3 3 9 3 12 0v-5"/><path d="M22 9v6"/></svg>
+              </span>
+              <span class="task-body">
+                <strong>Cursos do IFBA</strong>
+                <span class="task-desc">Técnicos, Licenciaturas, Bacharelados, Pós e EAD</span>
+              </span>
+            </a>
+          </li>
+
+          <li>
+            <a class="task-card" href="#campi">
+              <span class="task-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </span>
+              <span class="task-body">
+                <strong>Encontre um campus</strong>
+                <span class="task-desc">Busque por cidade ou território em toda a Bahia</span>
+              </span>
+            </a>
+          </li>
+
+          <li>
+            <a class="task-card" href="#servicos">
+              <span class="task-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+              </span>
+              <span class="task-body">
+                <strong>Serviços e sistemas</strong>
+                <span class="task-desc">SUAP, E-mail Google, Webmail Zimbra, SEI e Moodle</span>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 2. Acesso Rápido agrupado por público com nomes textuais acessíveis (P-04, P-10, Storyboard 3 - Lúcia) -->
+    <section class="section section-surface" id="servicos" aria-labelledby="titulo-servicos">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Serviços digitais</p>
+            <h2 id="titulo-servicos">Acesso rápido a serviços e sistemas</h2>
+            <p class="section-subtitle">
+              Todos os sistemas com rótulo textual visível e destino padronizado. Filtre por perfil para localizar mais rápido o que precisa.
+            </p>
+          </div>
+          <div class="tab-bar" role="group" aria-label="Filtrar serviços por público" data-filter-group="services">
+            <button type="button" aria-pressed="true" data-filter="destaques">Mais acessados</button>
+            <button type="button" aria-pressed="false" data-filter="estudantes">Estudantes</button>
+            <button type="button" aria-pressed="false" data-filter="servidores">Servidores</button>
+            <button type="button" aria-pressed="false" data-filter="transparencia">Transparência</button>
+            <button type="button" aria-pressed="false" data-filter="todos">Todos (19)</button>
+          </div>
+        </div>
+
+        <p id="services-live" class="sr-only" aria-live="polite"></p>
+
+        <div class="services-grid" id="services-grid">
+          <a class="service-card" href="https://suap.ifba.edu.br/" data-tags="destaques estudantes servidores">
+            <span class="service-badge">Acadêmico e gestão</span>
+            <h3>Sistema Unificado de Administração Pública (SUAP)</h3>
+            <p>Boletins, matrículas, processos internos e serviços administrativos.</p>
+          </a>
+
+          <a class="service-card" href="https://mail.google.com/a/ifba.edu.br" data-tags="destaques estudantes servidores">
+            <span class="service-badge">E-mail Google</span>
+            <h3>E-mail institucional do IFBA (Google Workspace)</h3>
+            <p>Acesso à conta institucional @ifba.edu.br na plataforma Google.</p>
+          </a>
+
+          <a class="service-card" href="https://webmailzimbra.ifba.edu.br/" data-tags="destaques servidores">
+            <span class="service-badge">E-mail Zimbra</span>
+            <h3>Webmail institucional (Zimbra)</h3>
+            <p>Caixa postal institucional hospedada no serviço Zimbra.</p>
+          </a>
+
+          <a class="service-card" href="https://sei.ifba.edu.br/" data-tags="destaques servidores">
+            <span class="service-badge">Processos</span>
+            <h3>Sistema Eletrônico de Informações (SEI)</h3>
+            <p>Abertura, tramitação e assinatura de processos administrativos.</p>
+          </a>
+
+          <a class="service-card" href="https://ava.ifba.edu.br/login/index.php" data-tags="destaques estudantes servidores">
+            <span class="service-badge">Ensino</span>
+            <h3>Ambiente Virtual de Aprendizagem (Moodle)</h3>
+            <p>Salas de aula virtuais, atividades e materiais didáticos.</p>
+          </a>
+
+          <a class="service-card" href="https://portal.ifba.edu.br/prodin/biblioteca-online/sib" data-tags="destaques estudantes servidores">
+            <span class="service-badge">Acervo</span>
+            <h3>Sistema Integrado de Bibliotecas (SIB)</h3>
+            <p>Consulta ao catálogo de livros, periódicos e empréstimos.</p>
+          </a>
+
+          <a class="service-card" href="https://portal.ifba.edu.br/sisu/2026/publicacoes" data-tags="destaques estudantes">
+            <span class="service-badge">Ingresso</span>
+            <h3>Publicações do SISU 2026 no IFBA</h3>
+            <p>Editais, listas de convocação e cronogramas do SISU.</p>
+          </a>
+
+          <a class="service-card" href="https://play.google.com/store/apps/details?id=br.gov.serpro.sougov" data-tags="destaques servidores">
+            <span class="service-badge">Servidor federal</span>
+            <h3>Aplicativo SouGov.br no Google Play</h3>
+            <p>Contracheque, férias, consignações e atendimento ao servidor.</p>
+          </a>
+
+          <a class="service-card" href="https://sei.ifba.edu.br/sei/modulos/pesquisa/md_pesq_processo_pesquisar.php?acao_externa=protocolo_pesquisar&amp;acao_origem_externa=protocolo_pesquisar&amp;id_orgao_acesso_externo=0" data-tags="servidores transparencia">
+            <span class="service-badge">Consulta externa</span>
+            <h3>Pesquisa Pública de Processos no SEI</h3>
+            <p>Acompanhamento público de processos administrativos do IFBA.</p>
+          </a>
+
+          <a class="service-card" href="https://portal.ifba.edu.br/acessoainformacao/transparenciaifba" data-tags="transparencia">
+            <span class="service-badge">Controle social</span>
+            <h3>Transparência e Prestação de Contas</h3>
+            <p>Relatórios de gestão, orçamento, despesas e prestação de contas.</p>
+          </a>
+
+          <a class="service-card" href="https://portal.ifba.edu.br/menu-de-apoio/ouvidoria" data-tags="estudantes servidores transparencia">
+            <span class="service-badge">Fala.BR</span>
+            <h3>Ouvidoria e Acesso à Informação</h3>
+            <p>Manifestações, denúncias, elogios e pedidos via LAI.</p>
+          </a>
+
+          <a class="service-card" href="https://portal.ifba.edu.br/acessoainformacao/licitacoes-e-contratos/" data-tags="transparencia">
+            <span class="service-badge">Compras públicas</span>
+            <h3>Licitações e contratos do IFBA</h3>
+            <p>Editais de licitação, atas de registro e contratos vigentes.</p>
+          </a>
+
+          <a class="service-card" href="https://portal.ifba.edu.br/acesso-a-informacao/plano-de-dados-abertos-1" data-tags="transparencia">
+            <span class="service-badge">Dados públicos</span>
+            <h3>Portal de Dados Abertos do IFBA</h3>
+            <p>Bases de dados institucionais em formato aberto para consulta.</p>
+          </a>
+
+          <a class="service-card" href="https://proap.ifba.edu.br/relatorio/ifba_pmi" data-tags="servidores transparencia">
+            <span class="service-badge">Planejamento</span>
+            <h3>Relatório do Plano de Metas Institucional</h3>
+            <p>Acompanhamento de indicadores e metas da gestão do IFBA.</p>
+          </a>
+
+          <a class="service-card" href="https://siads.fazenda.gov.br/siadsweb/private/default" data-tags="servidores">
+            <span class="service-badge">Patrimônio</span>
+            <h3>Sistema Integrado de Administração de Serviços (SIADS)</h3>
+            <p>Gestão de materiais, almoxarifado e patrimônio institucional.</p>
+          </a>
+
+          <a class="service-card" href="https://portal.ifba.edu.br/proen/certificacao_ensino_medio/enem-encceja" data-tags="estudantes">
+            <span class="service-badge">Certificação</span>
+            <h3>Certificação do Ensino Médio (ENEM e Encceja)</h3>
+            <p>Solicitação de certificado e declaração parcial de proficiência.</p>
+          </a>
+
+          <a class="service-card" href="https://portal.ifba.edu.br/prpgi/editora" data-tags="estudantes servidores">
+            <span class="service-badge">Publicações</span>
+            <h3>Editora do IFBA (EDIFBA)</h3>
+            <p>Livros acadêmicos, coletâneas e chamadas de publicação.</p>
+          </a>
+
+          <a class="service-card" href="https://asetore.ifba.edu.br/jspui/" data-tags="estudantes servidores">
+            <span class="service-badge">Repositório</span>
+            <h3>Biblioteca Virtual Asé-Toré</h3>
+            <p>Produção científica, TCCs, dissertações e acervo digital.</p>
+          </a>
+
+          <a class="service-card" href="https://emec.mec.gov.br/emec/consulta-cadastro/detalhamento/d96957f455f6405d14c6542552b0f6eb/NTk5" data-tags="estudantes transparencia">
+            <span class="service-badge">MEC</span>
+            <h3>Cadastro do IFBA no sistema e-MEC</h3>
+            <p>Consulte a situação regular e os cursos superiores credenciados.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Carrossel Acessível (WAI-ARIA APG) com pausa persistente e texto real (P-13, T4) -->
+    <section class="section" id="destaques" aria-labelledby="titulo-destaques">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Avisos institucionais</p>
+            <h2 id="titulo-destaques">Destaques em evidência</h2>
+          </div>
+          <div class="carousel-toolbar" role="group" aria-label="Controles do carrossel de avisos">
+            <button type="button" id="carousel-pause" class="btn-secondary btn-compact" aria-pressed="false">
+              Pausar rotação
+            </button>
+            <button type="button" id="carousel-prev" class="btn-icon" aria-label="Mostrar aviso anterior">
+              <span aria-hidden="true">‹</span>
+            </button>
+            <button type="button" id="carousel-next" class="btn-icon" aria-label="Mostrar próximo aviso">
+              <span aria-hidden="true">›</span>
+            </button>
+          </div>
+        </div>
+
+        <div
+          class="carousel"
+          id="avisos-carrossel"
+          role="region"
+          aria-roledescription="carrossel"
+          aria-label="Avisos institucionais em destaque"
+        >
+          <p id="carousel-live" class="sr-only" aria-live="polite"></p>
+
+          <div class="carousel-slides">
+            <article class="carousel-slide" data-slide-title="Resultado preliminar divulgado" aria-roledescription="slide" aria-label="1 de 4">
+              <div class="carousel-media">
+                <img src="assets/banner-resultado-preliminar.png" alt="" width="760" height="280">
+              </div>
+              <div class="carousel-content">
+                <span class="category-badge">Processo seletivo</span>
+                <h3>Resultado preliminar divulgado</h3>
+                <p>Confira a lista de candidatos no resultado preliminar e acompanhe os prazos para interposição de recursos no portal do IFBA.</p>
+                <a class="btn-primary" href="https://portal.ifba.edu.br/banner/banner-home/resultado-preliminar-divulgado/view">
+                  Consultar resultado preliminar
+                </a>
+              </div>
+            </article>
+
+            <article class="carousel-slide" data-slide-title="VII Congresso de Pesquisa, Pós-Graduação e Inovação" aria-roledescription="slide" aria-label="2 de 4" hidden>
+              <div class="carousel-media">
+                <img src="assets/banner-congresso-pesquisa.png" alt="" width="760" height="280" loading="lazy">
+              </div>
+              <div class="carousel-content">
+                <span class="category-badge">Pesquisa e inovação</span>
+                <h3>VII Congresso de Pesquisa, Pós-Graduação e Inovação do IFBA</h3>
+                <p>Submissão de trabalhos e inscrições abertas. Evento de 03 a 06 de novembro de 2026, no Campus Salvador, com tema "Ciência delas em territórios ancestrais afroindígenas".</p>
+                <a class="btn-primary" href="https://portal.ifba.edu.br/dgcom/imagens/submissao-de-trabalhos-e-inscricoes-abertas-clique-aqui/view">
+                  Ver informações e inscrições do congresso
+                </a>
+              </div>
+            </article>
+
+            <article class="carousel-slide" data-slide-title="Avaliação de Desempenho TAEs — Ciclo Anual 2026" aria-roledescription="slide" aria-label="3 de 4" hidden>
+              <div class="carousel-media">
+                <img src="assets/banner-avaliacao-desempenho.png" alt="" width="760" height="280" loading="lazy">
+              </div>
+              <div class="carousel-content">
+                <span class="category-badge">Gestão de pessoas</span>
+                <h3>Avaliação de Desempenho dos Técnicos Administrativos em Educação (TAEs)</h3>
+                <p>Ciclo Anual 2026 aberto. Acesse as orientações, cronograma e formulários oficiais da Diretoria de Gestão de Pessoas.</p>
+                <a class="btn-primary" href="https://portal.ifba.edu.br/dgp/avaliacao-de-desempenho/avaliacao-de-desempenho/view">
+                  Acessar avaliação de desempenho TAEs
+                </a>
+              </div>
+            </article>
+
+            <article class="carousel-slide" data-slide-title="Censo IFBA 2026" aria-roledescription="slide" aria-label="4 de 4" hidden>
+              <div class="carousel-media">
+                <img src="assets/banner-censo-2026.jpeg" alt="" width="760" height="280" loading="lazy">
+              </div>
+              <div class="carousel-content">
+                <span class="category-badge">Institucional</span>
+                <h3>Censo IFBA 2026: participe de 09/11 a 20/12 pelo SUAP</h3>
+                <p>Destinado a servidores docentes e TAEs, professores substitutos, estagiários e ocupantes de cargos comissionados. Sua participação fortalece o planejamento do Instituto.</p>
+                <a class="btn-primary" href="https://portal.ifba.edu.br/banner/censo-ifba-2026/view">
+                  Ler orientações do Censo IFBA 2026
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <div class="carousel-tabs" id="carousel-tabs" role="group" aria-label="Selecionar aviso em destaque"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Processos Seletivos e Nossos Cursos — todas as 12 modalidades com texto visível (P-02, P-09, Storyboard 1 - Camila) -->
+    <section class="section section-tint" id="cursos" aria-labelledby="titulo-cursos">
+      <div class="container">
+        <div class="admissions-banner" id="processos-seletivos">
+          <div class="admissions-copy">
+            <p class="eyebrow">Ingresso no IFBA</p>
+            <h2 id="titulo-cursos">Processos seletivos e nossos cursos</h2>
+            <p>
+              Todos os cursos do IFBA são públicos e gratuitos. Acompanhe os editais de seleção abertos ou explore todas as modalidades de ensino.
+            </p>
+          </div>
+          <div class="admissions-actions">
+            <a class="btn-primary" href="https://portal.ifba.edu.br/menu-de-apoio/processos-seletivos">
+              Acessar processos seletivos
+            </a>
+            <a class="btn-secondary" href="https://portal.ifba.edu.br/ingresso2026">
+              Ingresso 2026
+            </a>
+            <a class="btn-secondary" href="https://portal.ifba.edu.br/sisu/">
+              SISU no IFBA
+            </a>
+          </div>
+        </div>
+
+        <div class="courses-toolbar">
+          <p class="courses-hint">Filtre por nível de formação:</p>
+          <div class="tab-bar" role="group" aria-label="Filtrar cursos por modalidade" data-filter-group="courses">
+            <button type="button" aria-pressed="true" data-filter="todos">Todas as modalidades (12)</button>
+            <button type="button" aria-pressed="false" data-filter="superior">Graduação (4)</button>
+            <button type="button" aria-pressed="false" data-filter="tecnico">Técnicos (4)</button>
+            <button type="button" aria-pressed="false" data-filter="pos">Pós-graduação (3)</button>
+            <button type="button" aria-pressed="false" data-filter="extensao">Extensão (1)</button>
+          </div>
+        </div>
+
+        <p id="courses-live" class="sr-only" aria-live="polite"></p>
+
+        <div class="courses-grid" id="courses-grid">
+          <!-- Nível Superior (com Licenciatura em texto visível e acessível — resolve P-09 e Storyboard 1) -->
+          <a class="course-card" href="https://portal.ifba.edu.br/ensino/nossos-cursos/superior/licenciatura" data-tags="superior">
+            <span class="course-level">Graduação · Nível superior</span>
+            <h3>Cursos Superiores de Licenciatura</h3>
+            <p>Formação de professores para a educação básica em diversas áreas do conhecimento.</p>
+          </a>
+
+          <a class="course-card" href="https://portal.ifba.edu.br/ensino/nossos-cursos/superior/bacharelado" data-tags="superior">
+            <span class="course-level">Graduação · Nível superior</span>
+            <h3>Cursos Superiores de Bacharelado</h3>
+            <p>Engenharias, computação, administração e formação generalista de nível superior.</p>
+          </a>
+
+          <a class="course-card" href="https://portal.ifba.edu.br/ensino/nossos-cursos/superior/tecnologia-tecnologo" data-tags="superior">
+            <span class="course-level">Graduação · Nível superior</span>
+            <h3>Cursos Superiores Tecnológicos</h3>
+            <p>Graduação voltada à prática profissional e tecnológica com menor duração.</p>
+          </a>
+
+          <a class="course-card" href="https://portal.ifba.edu.br/ead/uab" data-tags="superior">
+            <span class="course-level">Graduação · Ensino a distância</span>
+            <h3>Cursos Superiores a Distância (UAB)</h3>
+            <p>Graduação na modalidade a distância em parceria com a Universidade Aberta do Brasil.</p>
+          </a>
+
+          <!-- Técnicos de Nível Médio -->
+          <a class="course-card" href="https://portal.ifba.edu.br/ensino/nossos-cursos/curso-tecnico/tecnicos-integrados---" data-tags="tecnico">
+            <span class="course-level">Técnico de nível médio</span>
+            <h3>Cursos Técnicos Integrados</h3>
+            <p>Ensino médio cursado de forma integrada à formação técnica profissional.</p>
+          </a>
+
+          <a class="course-card" href="https://portal.ifba.edu.br/ensino/nossos-cursos/curso-tecnico/tecnicos-integrados-proeja---" data-tags="tecnico">
+            <span class="course-level">Técnico de nível médio</span>
+            <h3>Cursos Técnicos Integrados PROEJA</h3>
+            <p>Educação de Jovens e Adultos integrada à formação profissional de nível médio.</p>
+          </a>
+
+          <a class="course-card" href="https://portal.ifba.edu.br/ensino/nossos-cursos/curso-tecnico/tecnicos-subsequentes---" data-tags="tecnico">
+            <span class="course-level">Técnico de nível médio</span>
+            <h3>Cursos Técnicos Subsequentes</h3>
+            <p>Formação técnica para quem já concluiu o ensino médio.</p>
+          </a>
+
+          <a class="course-card" href="https://portal.ifba.edu.br/ensino/nossos-cursos/curso-tecnico/tecnicos-concomitantes---" data-tags="tecnico">
+            <span class="course-level">Técnico de nível médio</span>
+            <h3>Cursos Técnicos Concomitantes</h3>
+            <p>Formação técnica para estudantes matriculados no ensino médio em outra instituição.</p>
+          </a>
+
+          <!-- Pós-Graduação -->
+          <a class="course-card" href="https://portal.ifba.edu.br/prpgi/cursos/especializacoes/" data-tags="pos">
+            <span class="course-level">Pós-graduação</span>
+            <h3>Especializações Lato Sensu</h3>
+            <p>Cursos de especialização e aperfeiçoamento para graduados.</p>
+          </a>
+
+          <a class="course-card" href="https://portal.ifba.edu.br/prpgi/cursos/mestrados/" data-tags="pos">
+            <span class="course-level">Pós-graduação</span>
+            <h3>Mestrados do IFBA</h3>
+            <p>Programas de mestrado acadêmico e profissional em rede e institucionais.</p>
+          </a>
+
+          <a class="course-card" href="https://portal.ifba.edu.br/prpgi/cursos/doutorados/" data-tags="pos">
+            <span class="course-level">Pós-graduação</span>
+            <h3>Doutorados do IFBA</h3>
+            <p>Formação de pesquisadores de alto nível em ciência, tecnologia e educação.</p>
+          </a>
+
+          <!-- Extensão -->
+          <a class="course-card" href="https://portal.ifba.edu.br/proex" data-tags="extensao">
+            <span class="course-level">Cursos livres e extensão</span>
+            <h3>Cursos e Projetos de Extensão</h3>
+            <p>Formação inicial e continuada (FIC), cultura, esporte e diálogo com a sociedade.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Unidades e Lista Pesquisável de Campi por Cidade e Território + Mapa Complementar (P-08, Storyboard 2 - Camila) -->
+    <section class="section" id="campi" aria-labelledby="titulo-campi">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Presença em toda a Bahia</p>
+            <h2 id="titulo-campi">Encontre um campus do IFBA</h2>
+            <p class="section-subtitle">
+              Pesquise pelo nome da cidade ou filtre pelo território de identidade para encontrar a unidade mais próxima de você.
+            </p>
+          </div>
+          <div class="campus-links-top">
+            <a class="text-link" href="https://portal.ifba.edu.br/contatoifba">Contatos e ramais dos campi</a>
+          </div>
+        </div>
+
+        <div class="campi-layout">
+          <div class="campi-finder">
+            <div class="campus-filters">
+              <div class="field">
+                <label for="campus-search">Buscar campus por cidade ou nome</label>
+                <input
+                  type="search"
+                  id="campus-search"
+                  placeholder="Ex.: Jacobina, Vitória da Conquista, Salvador..."
+                  autocomplete="off"
+                >
+              </div>
+              <div class="field">
+                <label for="campus-territory">Filtrar por território de identidade</label>
+                <select id="campus-territory">
+                  <option value="todos">Todos os territórios</option>
+                  <option value="Metropolitano de Salvador">Metropolitano de Salvador</option>
+                  <option value="Piemonte da Diamantina">Piemonte da Diamantina</option>
+                  <option value="Sudoeste Baiano">Sudoeste Baiano</option>
+                  <option value="Oeste Baiano">Oeste Baiano</option>
+                  <option value="Litoral Sul">Litoral Sul</option>
+                  <option value="Costa do Descobrimento">Costa do Descobrimento</option>
+                  <option value="Recôncavo e Portal do Sertão">Recôncavo e Portal do Sertão</option>
+                  <option value="Sertão e São Francisco">Sertão e São Francisco</option>
+                  <option value="Chapada e Irecê">Chapada e Irecê</option>
+                  <option value="Baixo Sul e Vale do Jiquiriçá">Baixo Sul e Vale do Jiquiriçá</option>
+                </select>
+              </div>
+            </div>
+
+            <p id="campus-count" class="campus-count" aria-live="polite">Exibindo 23 unidades do IFBA.</p>
+
+            <ul class="campus-list" id="campus-list">
+              <li class="campus-item" data-name="salvador" data-territory="Metropolitano de Salvador">
+                <div>
+                  <h3>Campus Salvador</h3>
+                  <p>Metropolitano de Salvador</p>
+                </div>
+                <a href="https://portal.ifba.edu.br/salvador">Acessar Campus Salvador</a>
+              </li>
+              <li class="campus-item" data-name="vitoria da conquista vitória da conquista" data-territory="Sudoeste Baiano">
+                <div>
+                  <h3>Campus Vitória da Conquista</h3>
+                  <p>Sudoeste Baiano</p>
+                </div>
+                <a href="https://portal.ifba.edu.br/conquista">Acessar Campus Vitória da Conquista</a>
+              </li>
+              <li class="campus-item" data-name="jacobina" data-territory="Piemonte da Diamantina">
+                <div>
+                  <h3>Campus Jacobina</h3>
+                  <p>Piemonte da Diamantina</p>
+                </div>
+                <a href="https://portal.ifba.edu.br/jacobina">Acessar Campus Jacobina</a>
+              </li>
+              <li class="campus-item" data-name="barreiras" data-territory="Oeste Baiano">
+                <div>
+                  <h3>Campus Barreiras</h3>
+                  <p>Oeste Baiano</p>
+                </div>
+                <a href="https://portal.ifba.edu.br/barreiras">Acessar Campus Barreiras</a>
+              </li>
+              <li class="campus-item" data-name="brumado" data-territory="Sudoeste Baiano">
+                <div>
+                  <h3>Campus Brumado</h3>
+                  <p>Sudoeste Baiano</p>
+                </div>
+                <a href="https://portal.ifba.edu.br/brumado">Acessar Campus Brumado</a>
+              </li>
+              <li class="campus-item" data-name="camacari camaçari" data-territory="Metropolitano de Salvador">
+                <div>
+                  <h3>Campus Camaçari</h3>
+                  <p>Metropolitano de Salvador</p>
+                </div>
+                <a href="https://portal.ifba.edu.br/camacari">Acessar Campus Camaçari</a>
+              </li>
+              <li class="campus-item" data-name="euclides da cunha" data-territory="Sertão e São Francisco">
+                <div>
+                  <h3>Campus Euclides da Cunha</h3>
+                  <p>Sertão e São Francisco</p>
+                </div>
+                <a href="https://portal.ifba.edu.br/euclides-da-cunha">Acessar Campus Euclides da Cunha</a>
+              </li>
+              <li class="campus-item" data-name="eunapolis eunápolis" data-territory="Costa do Descobrimento">
+                <div>
+                  <h3>Campus Eunápolis</h3>
+                  <p>Costa do Descobrimento</p>
+                </div>
+                <a href="https://portal.ifba.edu.br/eunapolis">Acessar Campus Eunápolis</a>
+              </li>
+              <li class="campus-item" data-name="feira de santana" data-territory="Recôncavo e Portal do Sertão">
+                <div>
+                  <h3>Campus Feira de Santana</h3>
+                  <p>Recôncavo e Portal do Sertão</p>
+                </div>
+                <a href="https://portal.ifba.edu.br/feira-de-santana">Acessar Campus Feira de Santana</a>
+              </li>
+              <li class="campus-item" data-name="ilheus ilhéus" data-territory="Litoral Sul">
+                <div>
+                  <h3>Campus Ilhéus</h3>
+                  <p>Litoral Sul</p>
+                </div>
+                <a href="https://portal.ifba.edu.br/ilheus">Acessar Campus Ilhéus</a>
+              </li>
+              <li class="campus-item" data-name="irece irecê" data-territory="Chapada e Irecê">
+                <div>
+                  <h3>Campus Irecê</h3>
+                  <p>Chapada e Irecê</p>
+                </div>
+                <a href="https://portal.ifba.edu.br/irece">Acessar Campus Irecê</a>
+              </li>
+              <li class="campus-item" data-name="jaguaquara" data-territory="Baixo Sul e Vale do Jiquiriçá">
+                <div>
+                  <h3>Campus Jaguaquara</h3>
+                  <p>Baixo Sul e Vale do Jiquiriçá</p>
+                </div>
+                <a href="https://portal.ifba.edu.br/jaguaquara">Acessar Campus Jaguaquara</a>
+              </li>
+              <li class="campus-item" data-name="jequie jequié" data-territory="Sudoeste Baiano">
+                <div>
+                  <h3>Campus Jequié</h3>
+                  <p>Sudoeste Baiano</p>
+                </div>
+                <a href="https://portal.ifba.edu.br/jequie">Acessar Campus Jequié</a>
+              </li>
+              <li class="campus-item" data-name="juazeiro" data-territory="Sertão e São Francisco">
+                <div>
+                  <h3>Campus Juazeiro</h3>
+                  <p>Sertão e São Francisco</p>
+                </div>
+                <a href="https://portal.ifba.edu.br/juazeiro">Acessar Campus Juazeiro</a>
+              </li>
+              <li class="campus-item" data-name="lauro de freitas" data-territory="Metropolitano de Salvador">
+                <div>
+                  <h3>Campus Lauro de Freitas</h3>
+                  <p>Metropolitano de Salvador</p>
+                </div>
+                <a href="https://portal.ifba.edu.br/lauro-de-freitas">Acessar Campus Lauro de Freitas</a>
+              </li>
+              <li class="campus-item" data-name="paulo afonso" data-territory="Sertão e São Francisco">
+                <div>
+                  <h3>Campus Paulo Afonso</h3>
+                  <p>Sertão e São Francisco</p>
+                </div>
+                <a href="https://portal.ifba.edu.br/paulo-afonso">Acessar Campus Paulo Afonso</a>
+              </li>
+              <li class="campus-item" data-name="porto seguro" data-territory="Costa do Descobrimento">
+                <div>
+                  <h3>Campus Porto Seguro</h3>
+                  <p>Costa do Descobrimento</p>
+                </div>
+                <a href="https://portal.ifba.edu.br/porto-seguro">Acessar Campus Porto Seguro</a>
+              </li>
+              <li class="campus-item" data-name="santo amaro" data-territory="Recôncavo e Portal do Sertão">
+                <div>
+                  <h3>Campus Santo Amaro</h3>
+                  <p>Recôncavo e Portal do Sertão</p>
+                </div>
+                <a href="https://portal.ifba.edu.br/santo-amaro">Acessar Campus Santo Amaro</a>
+              </li>
+              <li class="campus-item" data-name="santo antonio de jesus santo antônio de jesus" data-territory="Recôncavo e Portal do Sertão">
+                <div>
+                  <h3>Campus Santo Antônio de Jesus</h3>
+                  <p>Recôncavo e Portal do Sertão</p>
+                </div>
+                <a href="https://portal.ifba.edu.br/santo-antonio-de-jesus">Acessar Campus Santo Antônio de Jesus</a>
+              </li>
+              <li class="campus-item" data-name="seabra" data-territory="Chapada e Irecê">
+                <div>
+                  <h3>Campus Seabra</h3>
+                  <p>Chapada e Irecê</p>
+                </div>
+                <a href="https://portal.ifba.edu.br/seabra">Acessar Campus Seabra</a>
+              </li>
+              <li class="campus-item" data-name="simoes filho simões filho" data-territory="Metropolitano de Salvador">
+                <div>
+                  <h3>Campus Simões Filho</h3>
+                  <p>Metropolitano de Salvador</p>
+                </div>
+                <a href="https://portal.ifba.edu.br/simoes-filho">Acessar Campus Simões Filho</a>
+              </li>
+              <li class="campus-item" data-name="ubaitaba" data-territory="Litoral Sul">
+                <div>
+                  <h3>Campus Ubaitaba</h3>
+                  <p>Litoral Sul</p>
+                </div>
+                <a href="https://portal.ifba.edu.br/ubaitaba">Acessar Campus Ubaitaba</a>
+              </li>
+              <li class="campus-item" data-name="valenca valença" data-territory="Baixo Sul e Vale do Jiquiriçá">
+                <div>
+                  <h3>Campus Valença</h3>
+                  <p>Baixo Sul e Vale do Jiquiriçá</p>
+                </div>
+                <a href="https://portal.ifba.edu.br/valenca">Acessar Campus Valença</a>
+              </li>
+            </ul>
+
+            <p id="campus-empty" class="campus-empty" hidden>
+              Nenhum campus encontrado para essa busca. Tente outro município ou selecione "Todos os territórios".
+            </p>
+          </div>
+
+          <aside class="campi-map-card" aria-label="Mapa complementar de distribuição dos campi">
+            <img
+              src="assets/mapa-unidades-ifba.png"
+              alt="Mapa da Bahia destacando a distribuição dos campi do IFBA pelos territórios de identidade"
+              width="480"
+              height="480"
+              loading="lazy"
+            >
+            <div class="campi-map-body">
+              <h3>Mapa das unidades na Bahia</h3>
+              <p>O IFBA está presente nos territórios de identidade da Bahia com campi, campi avançados e polos de inovação.</p>
+              <a class="btn-secondary" href="https://portal.ifba.edu.br/campi/escolhacampus/">
+                Encontre um campus no portal oficial
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Bloco Editorial Único Consolidado: Notícias, Comunicados, Reitoria e Campi em Foco (P-06, P-07, P-16) -->
+    <section class="section section-surface" id="noticias" aria-labelledby="titulo-noticias">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Comunicação institucional</p>
+            <h2 id="titulo-noticias">Notícias, comunicados e destaques</h2>
+            <p class="section-subtitle">
+              Notícias, notas oficiais, agenda da Reitoria e destaques dos campi reunidos em um único bloco filtrável.
+            </p>
+          </div>
+          <div class="tab-bar" role="group" aria-label="Filtrar publicações editoriais" data-filter-group="editorial">
+            <button type="button" aria-pressed="true" data-filter="destaques">Destaques</button>
+            <button type="button" aria-pressed="false" data-filter="noticias">Notícias</button>
+            <button type="button" aria-pressed="false" data-filter="avisos">Notas e comunicados</button>
+            <button type="button" aria-pressed="false" data-filter="reitoria">Reitoria e campi em foco</button>
+          </div>
+        </div>
+
+        <p id="editorial-live" class="sr-only" aria-live="polite"></p>
+
+        <div class="editorial-grid" id="editorial-grid">
+          <article class="news-card" data-tags="destaques noticias">
+            <img src="assets/noticia-jogos-integradores.png" alt="" width="400" height="225" loading="lazy">
+            <div class="news-body">
+              <span class="category-badge">Extensão</span>
+              <h3>
+                <a href="https://portal.ifba.edu.br/noticias/2026/jifba-joindaf-2026-abertura-dos-jogos-integradores-reune-mais-de-800-pessoas-em-paulo-afonso">
+                  JIFBA.JOINDAF 2026: abertura dos Jogos Integradores reúne mais de 800 pessoas em Paulo Afonso
+                </a>
+              </h3>
+              <p>Delegações de campi da Bahia participam da programação esportiva e cultural sediada no Campus Paulo Afonso.</p>
+            </div>
+          </article>
+
+          <article class="news-card" data-tags="destaques noticias">
+            <img src="assets/noticia-congresso-pesquisa.png" alt="" width="400" height="225" loading="lazy">
+            <div class="news-body">
+              <span class="category-badge">Pesquisa</span>
+              <h3>
+                <a href="https://portal.ifba.edu.br/noticias/2026/congresso-de-pesquisa-do-ifba-reune-1-130-participantes-e-destaca-mulheres-na-producao-cientifica">
+                  Congresso de Pesquisa do IFBA reúne 1.130 participantes e destaca mulheres na produção científica
+                </a>
+              </h3>
+              <p>Evento recebeu 347 trabalhos, sendo mais da metade liderados por pesquisadoras da instituição.</p>
+            </div>
+          </article>
+
+          <article class="news-card" data-tags="destaques noticias">
+            <img src="assets/noticia-economia-solidaria.png" alt="" width="400" height="225" loading="lazy">
+            <div class="news-body">
+              <span class="category-badge">Extensão</span>
+              <h3>
+                <a href="https://portal.ifba.edu.br/noticias/2026/ifba-participa-do-coloquio-internacional-dinamicas-territoriais-em-economia-solidaria-2013-brasil-franca">
+                  IFBA participa do Colóquio Internacional de Economia Solidária Brasil–França
+                </a>
+              </h3>
+              <p>Representantes do Instituto compartilharam experiências sobre dinâmicas territoriais e desenvolvimento sustentável.</p>
+            </div>
+          </article>
+
+          <article class="news-card" data-tags="destaques reitoria">
+            <img src="assets/campus-em-foco.jpg" alt="" width="400" height="225" loading="lazy">
+            <div class="news-body">
+              <span class="category-badge">Campus em foco</span>
+              <h3>
+                <a href="https://portal.ifba.edu.br/banner/banner-capa/acontece-na-reitoria-e-campus-em-foco/campus-em-foco/pelo-segundo-ano-consecutivo-ifba-e-destaque-na-final-global-da-huawei-ict-competition-na-china-1">
+                  Pelo segundo ano consecutivo, IFBA é destaque na final global da Huawei ICT Competition, na China
+                </a>
+              </h3>
+              <p>Estudantes do Instituto conquistam reconhecimento internacional em competição de tecnologia da informação.</p>
+            </div>
+          </article>
+
+          <article class="news-card" data-tags="destaques reitoria">
+            <img src="assets/reitoria.jpg" alt="" width="400" height="225" loading="lazy">
+            <div class="news-body">
+              <span class="category-badge">Acontece na Reitoria</span>
+              <h3>
+                <a href="https://portal.ifba.edu.br/banner/banner-capa/acontece-na-reitoria-e-campus-em-foco/acontece-na-reitoria">
+                  Posse de novos servidores fortalece atuação dos campi e da Reitoria
+                </a>
+              </h3>
+              <p>Acompanhe os atos de posse, agenda institucional e comunicados oficiais da gestão da Reitoria.</p>
+            </div>
+          </article>
+
+          <article class="news-card news-card-text" data-tags="destaques avisos">
+            <div class="news-body">
+              <span class="category-badge badge-alert">Nota oficial</span>
+              <h3>
+                <a href="https://portal.ifba.edu.br/notas/2026/nota-de-esclarecimento-sobre-os-pagamentos-do-programa-pe-de-meia">
+                  Nota de esclarecimento sobre os pagamentos do programa Pé-de-Meia
+                </a>
+              </h3>
+              <p>Orientações atualizadas aos estudantes beneficiários sobre calendário e regularização cadastral.</p>
+            </div>
+          </article>
+
+          <article class="news-card news-card-text" data-tags="avisos">
+            <div class="news-body">
+              <span class="category-badge badge-alert">Nota pública</span>
+              <h3>
+                <a href="https://portal.ifba.edu.br/notas/2026/nota-publica-prorrogacao-da-validade-do-edital-ifba-no-02-2024-2013-selecao-de-bolsistas-de-apoio-escolar">
+                  Prorrogação da validade do Edital IFBA nº 02/2024 — Seleção de bolsistas de apoio escolar
+                </a>
+              </h3>
+              <p>Confira os novos prazos de vigência do processo seletivo para bolsistas de apoio escolar.</p>
+            </div>
+          </article>
+
+          <article class="news-card news-card-text" data-tags="avisos">
+            <div class="news-body">
+              <span class="category-badge badge-alert">Nota pública</span>
+              <h3>
+                <a href="https://portal.ifba.edu.br/notas/2026/nota-publica-a-comunidade-ifba-2013-jifba-joindaf-2026">
+                  Nota pública à comunidade IFBA — JIFBA/JOINDAF 2026
+                </a>
+              </h3>
+              <p>Comunicado oficial sobre a realização e logística dos Jogos Integradores do IFBA.</p>
+            </div>
+          </article>
+
+          <article class="news-card news-card-text" data-tags="avisos">
+            <div class="news-body">
+              <span class="category-badge badge-alert">Nota pública</span>
+              <h3>
+                <a href="https://portal.ifba.edu.br/notas/2026/nota-publica-2013-fatos-ocorridos-no-campus-porto-seguro">
+                  Nota pública sobre fatos ocorridos no Campus Porto Seguro
+                </a>
+              </h3>
+              <p>Posicionamento institucional e medidas adotadas pela administração do IFBA.</p>
+            </div>
+          </article>
+
+          <article class="news-card news-card-text" data-tags="noticias">
+            <div class="news-body">
+              <span class="category-badge">Campi</span>
+              <h3>
+                <a href="https://portal.ifba.edu.br/noticias/2026/campus-vitoria-da-conquista-celebra-32-anos-e-20-anos-do-curso-de-engenharia-eletrica">
+                  Campus Vitória da Conquista celebra 32 anos e 20 anos do curso de Engenharia Elétrica
+                </a>
+              </h3>
+              <p>Programação comemorativa destaca a trajetória de ensino, pesquisa e impacto regional no Sudoeste baiano.</p>
+            </div>
+          </article>
+
+          <article class="news-card news-card-text" data-tags="noticias">
+            <div class="news-body">
+              <span class="category-badge">Campi</span>
+              <h3>
+                <a href="https://portal.ifba.edu.br/noticias/2026/campus-jacobina-completa-16-anos-de-historia-em-dezembro">
+                  Campus Jacobina completa 16 anos de história em dezembro
+                </a>
+              </h3>
+              <p>Unidade comemora avanços na oferta de ensino técnico, graduação e projetos integrados ao Piemonte da Diamantina.</p>
+            </div>
+          </article>
+
+          <article class="news-card news-card-text" data-tags="noticias">
+            <div class="news-body">
+              <span class="category-badge">Ensino</span>
+              <h3>
+                <a href="https://portal.ifba.edu.br/noticias/2026/campus-salvador-realiza-entrega-de-certificados-das-primeiras-turmas-do-formatec-sus">
+                  Campus Salvador realiza entrega de certificados das primeiras turmas do Formatec-SUS
+                </a>
+              </h3>
+              <p>Concluintes celebram a formação voltada à qualificação profissional para o Sistema Único de Saúde.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="editorial-footer">
+          <a class="text-link" href="https://portal.ifba.edu.br/noticias-pagina-principal">Ver todas as notícias do IFBA</a>
+          <a class="text-link" href="https://portal.ifba.edu.br/notas">Ver todas as notas e comunicados</a>
+          <a class="text-link" href="https://portal.ifba.edu.br/banner/banner-capa/acontece-na-reitoria-e-campus-em-foco/acontece-na-reitoria">Ver notícias da Reitoria</a>
+        </div>
+        <p class="snapshot-note">
+          Conteúdo editorial baseado na captura de referência do estudo de caso (dezembro de 2026). Consulte o portal oficial para publicações em tempo real.
+        </p>
+      </div>
+    </section>
+
+    <!-- 7. Documentos Institucionais, e-MEC acessível, Órgãos Parceiros e Diretório Limpo (P-04, P-10, P-12) -->
+    <section class="section" id="transparencia" aria-labelledby="titulo-documentos">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Governança e transparência</p>
+            <h2 id="titulo-documentos">Documentos institucionais e credenciamento</h2>
+          </div>
+          <a class="text-link" href="https://portal.ifba.edu.br/institucional/docs">Consultar todos os documentos institucionais</a>
+        </div>
+
+        <div class="docs-and-emec">
+          <div class="docs-grid">
+            <a class="doc-card" href="https://portal.ifba.edu.br/institucional/documento/documentos-institucionais/estatuto-do-ifba.pdf">
+              <img src="assets/doc-estatuto-ifba.png" alt="" width="72" height="96" loading="lazy">
+              <span>
+                <strong>Estatuto do IFBA</strong>
+                <small>Documento normativo (PDF)</small>
+              </span>
+            </a>
+
+            <a class="doc-card" href="https://portal.ifba.edu.br/institucional2/consup/regimento-geral-ifba-retificado-24-jan-2022.pdf">
+              <img src="assets/doc-regimento-geral.png" alt="" width="72" height="96" loading="lazy">
+              <span>
+                <strong>Regimento Geral do IFBA</strong>
+                <small>Regulamento interno (PDF)</small>
+              </span>
+            </a>
+
+            <a class="doc-card" href="https://portal.ifba.edu.br/proen/PPIIFBA.pdf">
+              <img src="assets/doc-ppi-ifba.png" alt="" width="72" height="96" loading="lazy">
+              <span>
+                <strong>Projeto Pedagógico Institucional (PPI)</strong>
+                <small>Diretrizes pedagógicas (PDF)</small>
+              </span>
+            </a>
+
+            <a class="doc-card" href="https://portal.ifba.edu.br/menu-de-apoio/paginas-menu-de-apoio/acesso-rapido/pdi-2020-2024/pdi_ifba2020-2024_web.pdf">
+              <img src="assets/doc-pdi-ifba.png" alt="" width="72" height="96" loading="lazy">
+              <span>
+                <strong>Plano de Desenvolvimento Institucional (PDI)</strong>
+                <small>Planejamento estratégico (PDF)</small>
+              </span>
+            </a>
+
+            <a class="doc-card" href="https://portal.ifba.edu.br/prodin/a-prodin/pmi/planos-de-metas-institucional/PMI_2024_para_publicao4339db9d7d554dd5a874b208c519c7e2.pdf">
+              <img src="assets/doc-plano-metas.png" alt="" width="72" height="96" loading="lazy">
+              <span>
+                <strong>Plano de Metas Institucional (PMI)</strong>
+                <small>Metas e indicadores (PDF)</small>
+              </span>
+            </a>
+
+            <a class="doc-card" href="https://portal.ifba.edu.br/acesso-a-informacao/plano-de-dados-abertos/plano-de-dados-abertos-ifba-2021-2022.pdf">
+              <img src="assets/doc-dados-abertos.png" alt="" width="72" height="96" loading="lazy">
+              <span>
+                <strong>Plano de Dados Abertos do IFBA</strong>
+                <small>Transparência ativa (PDF)</small>
+              </span>
+            </a>
+          </div>
+
+          <!-- QR Code do e-MEC visível em desktop e mobile + link textual adjacente (P-12) -->
+          <aside class="emec-card" aria-labelledby="titulo-emec">
+            <img
+              src="assets/qrcode-emec.png"
+              alt="Código QR para consulta do cadastro oficial do IFBA no sistema e-MEC"
+              width="140"
+              height="180"
+              loading="lazy"
+            >
+            <div>
+              <h3 id="titulo-emec">Cadastro do IFBA no e-MEC</h3>
+              <p>Aponte a câmera para o código QR ou utilize o link direto abaixo para conferir o credenciamento oficial do IFBA junto ao Ministério da Educação.</p>
+              <a class="btn-primary" href="https://emec.mec.gov.br/emec/consulta-cadastro/detalhamento/d96957f455f6405d14c6542552b0f6eb/NTk5">
+                Consultar cadastro no sistema e-MEC
+              </a>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Órgãos Parceiros com texto real visível e nome corrigido (P-10) -->
+        <div class="partners-block">
+          <h3>Órgãos parceiros e entidades vinculadas</h3>
+          <ul class="partners-grid">
+            <li>
+              <a href="https://www.gov.br/mec/pt-br">
+                <img src="assets/parceiro-mec.png" alt="" width="88" height="44" loading="lazy">
+                <span>Ministério da Educação (MEC)</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.gov.br/cnpq/pt-br">
+                <img src="assets/parceiro-cnpq.png" alt="" width="88" height="44" loading="lazy">
+                <span>CNPq</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.gov.br/capes/pt-br">
+                <img src="assets/parceiro-capes.png" alt="" width="88" height="44" loading="lazy">
+                <span>CAPES</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.fapesb.ba.gov.br/">
+                <img src="assets/parceiro-fapesb.png" alt="" width="88" height="44" loading="lazy">
+                <span>FAPESB</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.gov.br/inmetro/pt-br">
+                <img src="assets/parceiro-inmetro.png" alt="" width="88" height="44" loading="lazy">
+                <span>Inmetro</span>
+              </a>
+            </li>
+            <li>
+              <a href="http://www.secti.ba.gov.br/modules/conteudo/conteudo.php?conteudo=43">
+                <img src="assets/parceiro-concitec.png" alt="" width="88" height="44" loading="lazy">
+                <span>CONCITEC</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://embrapii.org.br/">
+                <img src="assets/parceiro-embrapii.png" alt="" width="88" height="44" loading="lazy">
+                <span>EMBRAPII</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://portal.conif.org.br/br/">
+                <img src="assets/parceiro-conif.png" alt="" width="88" height="44" loading="lazy">
+                <span>CONIF</span>
+              </a>
+            </li>
+            <li>
+              <a href="http://sinasefeifba.org.br/">
+                <img src="assets/parceiro-sinasefe-ifba.png" alt="" width="88" height="44" loading="lazy">
+                <span>SINASEFE IFBA</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Diretório organizado sem duplicidades nem destinos divergentes (P-01, P-04, P-16) -->
+        <div class="directory-block" id="diretorio">
+          <h3>Mapa de serviços e links institucionais</h3>
+          <p class="section-subtitle">Lista consolidada por assunto, sem links repetidos ou destinos conflitantes.</p>
+          <div class="directory-grid">
+            <details>
+              <summary>Institucional e gestão <span>14 links</span></summary>
+              <ul>
+                <li><a href="https://portal.ifba.edu.br/acesso-a-informacao/institucional/">O Instituto</a></li>
+                <li><a href="https://portal.ifba.edu.br/reitoria/reitoria/">Reitoria e Gabinete</a></li>
+                <li><a href="https://portal.ifba.edu.br/agenda-da-reitora/">Agenda da Reitora</a></li>
+                <li><a href="https://portal.ifba.edu.br/reitoria/pro-reitorias">Pró-reitorias</a></li>
+                <li><a href="https://portal.ifba.edu.br/reitoria/diretorias-sistemicas">Diretorias sistêmicas</a></li>
+                <li><a href="https://portal.ifba.edu.br/menu-institucional/orgaos-colegiados">Órgãos colegiados</a></li>
+                <li><a href="https://portal.ifba.edu.br/institucional/organograma/">Organograma</a></li>
+                <li><a href="https://portal.ifba.edu.br/institucional/quem-e-quem/">Quem é quem</a></li>
+                <li><a href="https://portal.ifba.edu.br/institucional/eleicoes">Eleições institucionais</a></li>
+                <li><a href="https://portal.ifba.edu.br/institucional/memorial">Memória do IFBA</a></li>
+                <li><a href="https://portal.ifba.edu.br/dgcom">Comunicação e área de imprensa</a></li>
+                <li><a href="https://portal.ifba.edu.br/arinter">Assessoria internacional</a></li>
+                <li><a href="https://portal.ifba.edu.br/polodeinovacaosalvador/">Polo de Inovação Embrapii</a></li>
+                <li><a href="https://portal.ifba.edu.br/reitoria/fale-conosco/formulario/">Fale conosco</a></li>
+              </ul>
+            </details>
+
+            <details>
+              <summary>Acesso à informação e integridade <span>12 links</span></summary>
+              <ul>
+                <li><a href="https://portal.ifba.edu.br/menu-de-apoio/acesso-a-informacao">Serviço de Informação ao Cidadão (SIC)</a></li>
+                <li><a href="https://esic.cgu.gov.br/sistema/site/index.aspx">Sistema e-SIC (CGU)</a></li>
+                <li><a href="https://portal.ifba.edu.br/acessoainformacao/CartadeServio.pdf">Carta de Serviços ao Cidadão (PDF)</a></li>
+                <li><a href="https://portal.ifba.edu.br/acesso-a-informacao/acoes-e-programas/">Ações e programas</a></li>
+                <li><a href="https://portal.ifba.edu.br/acesso-a-informacao-1/participacao-social/">Participação social</a></li>
+                <li><a href="https://portal.ifba.edu.br/acesso-a-informacao/auditoria">Auditorias</a></li>
+                <li><a href="https://portal.ifba.edu.br/acesso-a-informacao/convenios-e-transferencias">Convênios e transferências</a></li>
+                <li><a href="https://portal.ifba.edu.br/acesso-a-informacao/receitas-e-despesas/receitas">Receitas e despesas</a></li>
+                <li><a href="https://portal.ifba.edu.br/acesso-a-informacao/informacoes-classificadas/">Informações classificadas</a></li>
+                <li><a href="https://portal.ifba.edu.br/acessoainformacao/plano-de-integridade">Plano de integridade</a></li>
+                <li><a href="https://portal.ifba.edu.br/menu-reitoria/comissaodeetica">Comissão de ética</a></li>
+                <li><a href="https://portal.ifba.edu.br/acessoinformacao/perguntas-frequentes">Perguntas frequentes sobre acesso à informação</a></li>
+              </ul>
+            </details>
+
+            <details>
+              <summary>Ensino, pesquisa, extensão e apoio <span>10 links</span></summary>
+              <ul>
+                <li><a href="https://portal.ifba.edu.br/proen">Pró-Reitoria de Ensino (PROEN)</a></li>
+                <li><a href="https://portal.ifba.edu.br/prpgi">Pró-Reitoria de Pesquisa, Pós-Graduação e Inovação (PRPGI)</a></li>
+                <li><a href="https://portal.ifba.edu.br/proex">Pró-Reitoria de Extensão (PROEX)</a></li>
+                <li><a href="https://portal.ifba.edu.br/dpaae">Políticas Afirmativas e Assuntos Estudantis</a></li>
+                <li><a href="https://portal.ifba.edu.br/dpaae/assistencia-estudantil">Assistência estudantil</a></li>
+                <li><a href="https://portal.ifba.edu.br/ensino/seja-nosso-aluno">Seja nosso aluno</a></li>
+                <li><a href="https://portal.ifba.edu.br/ensino/nossos-cursos">Catálogo completo de cursos</a></li>
+                <li><a href="https://portal.ifba.edu.br/ead">Ensino a distância (EAD)</a></li>
+                <li><a href="https://portal.ifba.edu.br/ensino/perguntas-frequentes">Perguntas frequentes sobre ensino</a></li>
+                <li><a href="https://portal.ifba.edu.br/campi/contatos-campi">Diretores e contatos dos campi</a></li>
+              </ul>
+            </details>
+
+            <details>
+              <summary>Demais sistemas administrativos <span>8 links</span></summary>
+              <ul>
+                <li><a href="https://biblioteca.ifba.edu.br/">Catálogo Pergamum (Biblioteca)</a></li>
+                <li><a href="https://sso.gestaodeacesso.planejamento.gov.br/cassso/login">SICAD</a></li>
+                <li><a href="https://sigaedu.ifba.edu.br:8181/sigaept-edu-web-v1/pages/inicio.jsf">SIGA</a></li>
+                <li><a href="http://sisproc.ifba.edu.br/">SISPROC</a></li>
+                <li><a href="http://www.siapenet.gov.br/Portal/Servico/Apresentacao.asp">SIAPENET</a></li>
+                <li><a href="https://eagendastreinamento.cgu.gov.br/">Sistema e-Agendas</a></li>
+                <li><a href="https://portal.ifba.edu.br/dgp">Gestão de Pessoas (DGP)</a></li>
+                <li><a href="https://portal.ifba.edu.br/dgti">Tecnologia da Informação (DGTI)</a></li>
+              </ul>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé acessível, enxuto e 100% visível em telas menores (P-05, P-11, P-12) -->
+  <footer id="rodape" class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col footer-about">
+          <strong class="footer-brand">IFBA</strong>
+          <p>Instituto Federal de Educação, Ciência e Tecnologia da Bahia</p>
+          <address>
+            Reitoria: Av. Araújo Pinho, nº 39, Canela<br>
+            Salvador – BA · CEP 40110-150<br>
+            Telefone: (71) 2102-0413 / 0415
+          </address>
+        </div>
+
+        <div class="footer-col">
+          <h2>Estudar e campi</h2>
+          <ul>
+            <li><a href="https://portal.ifba.edu.br/menu-de-apoio/processos-seletivos">Processos seletivos</a></li>
+            <li><a href="https://portal.ifba.edu.br/ensino/nossos-cursos/superior/licenciatura">Cursos Superiores de Licenciatura</a></li>
+            <li><a href="https://portal.ifba.edu.br/ensino/nossos-cursos">Todos os cursos do IFBA</a></li>
+            <li><a href="#campi">Lista de campi na Bahia</a></li>
+            <li><a href="https://portal.ifba.edu.br/contatoifba">Contatos dos campi</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h2>Serviços e transparência</h2>
+          <ul>
+            <li><a href="https://suap.ifba.edu.br/">SUAP</a></li>
+            <li><a href="https://sei.ifba.edu.br/">SEI</a></li>
+            <li><a href="https://mail.google.com/a/ifba.edu.br">E-mail institucional (Google)</a></li>
+            <li><a href="https://webmailzimbra.ifba.edu.br/">Webmail institucional (Zimbra)</a></li>
+            <li><a href="https://emec.mec.gov.br/emec/consulta-cadastro/detalhamento/d96957f455f6405d14c6542552b0f6eb/NTk5">Cadastro do IFBA no e-MEC</a></li>
+            <li><a href="https://portal.ifba.edu.br/acessoainformacao/transparenciaifba">Transparência IFBA</a></li>
+            <li><a href="https://portal.ifba.edu.br/menu-de-apoio/ouvidoria">Ouvidoria</a></li>
+          </ul>
+        </div>
+
+        <!-- Redes sociais consolidadas com rótulos descritivos, sem URLs cruas (P-03, P-11) -->
+        <div class="footer-col">
+          <h2>Redes sociais</h2>
+          <ul>
+            <li><a href="https://www.instagram.com/ifbaoficial/">IFBA no Instagram (@ifbaoficial)</a></li>
+            <li><a href="https://www.youtube.com/tvifba">TV IFBA no YouTube</a></li>
+            <li><a href="https://open.spotify.com/user/tvifba">Vozes do IFBA no Spotify</a></li>
+            <li><a href="https://www.facebook.com/InstitutoFederaldaBahia">IFBA no Facebook</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>
+          Projeto Web acadêmico (Hub de Inovação — Otimização de Software para Web / IFBA).
+          <a href="https://portal.ifba.edu.br/">Acessar portal oficial do IFBA</a>
+        </p>
+        <a class="back-to-top" href="#topo">Voltar ao topo ↑</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

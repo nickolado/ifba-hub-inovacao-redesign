@@ -1,0 +1,13 @@
+{
+  "html": {
+    "errors": [],
+    "warnings": [],
+    "totalMessages": 0
+  },
+  "css": {
+    "validity": true,
+    "errorCount": 0,
+    "warningCount": 10,
+    "errors": []
+  }
+}
