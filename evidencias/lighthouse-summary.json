@@ -1,4 +1,24 @@
 {
+  "etapa1_desktop": {
+    "scores": {
+      "performance": 74,
+      "accessibility": 85,
+      "bestPractices": 69,
+      "seo": 85
+    },
+    "capture": "performance-ifba-desktop.png",
+    "sourceUrl": "https://portal.ifba.edu.br/"
+  },
+  "etapa1_mobile": {
+    "scores": {
+      "performance": 25,
+      "accessibility": 84,
+      "bestPractices": 69,
+      "seo": 85
+    },
+    "capture": "performance-ifba-mobile.png",
+    "sourceUrl": "https://portal.ifba.edu.br/"
+  },
   "etapa2_desktop": {
     "scores": {
       "performance": 93,

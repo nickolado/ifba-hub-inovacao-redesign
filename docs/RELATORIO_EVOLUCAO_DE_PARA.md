@@ -59,14 +59,16 @@ As intervenções foram estruturadas nos três pilares centrais exigidos pela at
 - **W3C Markup Validation Service (`validator.w3.org/nu/`):** **0 erros e 0 avisos** (`totalMessages: 0`) em `index.html`.
 - **W3C CSS Validation Service (`jigsaw.w3.org/css-validator/`):** **Válido (`validity: true`), 0 erros** em `style.css`.
 
-### 4.2 Google Lighthouse — Comparativo Etapa 2 vs Etapa 3
+### 4.2 Google Lighthouse nas Etapas 1, 2 e 3
 
-| Categoria Lighthouse | Etapa 2 (Desktop) | Etapa 3 (Desktop) | Etapa 3 (Mobile) |
-| --- | :---: | :---: | :---: |
-| **Performance** | 93 | **95** | **84** |
-| **Acessibilidade** | 100 *(1 falha em `label-content-name-mismatch`)* | **100 *(0 falhas)*** | **100 *(0 falhas)*** |
-| **Boas Práticas** | 92 *(erros no console + resolução de imagem)* | **96 *(0 erros no console)*** | **96 *(0 erros no console)*** |
-| **SEO** | 100 | **100** | **100** |
+| Categoria Lighthouse | Etapa 1 (Desktop) | Etapa 1 (Mobile) | Etapa 2 (Desktop) | Etapa 3 (Desktop) | Etapa 3 (Mobile) |
+| --- | :---: | :---: | :---: | :---: | :---: |
+| **Performance** | 74 | 25 | 93 | **95** | **84** |
+| **Acessibilidade** | 85 | 84 | 100 *(1 falha em `label-content-name-mismatch`)* | **100 *(0 falhas)*** | **100 *(0 falhas)*** |
+| **Boas Práticas** | 69 | 69 | 92 *(erros no console + resolução de imagem)* | **96 *(0 erros no console)*** | **96 *(0 erros no console)*** |
+| **SEO** | 85 | 85 | 100 | **100** | **100** |
+
+As notas da Etapa 1 vêm das capturas do Lighthouse no portal original do IFBA. [Captura desktop](../evidencias/performance-ifba-desktop.png) · [Captura mobile](../evidencias/performance-ifba-mobile.png).
 
 > *Nota técnica:* Na Etapa 3, `a11yFailed` é uma lista vazia (`[]`), inclusive atendendo integralmente ao critério WCAG 2.5.3 (*Label in Name*). Em Boas Práticas (96/100), não há nenhum erro de console; o único apontamento residual (`image-aspect-ratio`) é interno ao widget governamental externo `vlibras.gov.br` (`vlibras-popup.webp`).
 
@@ -81,6 +83,8 @@ As intervenções foram estruturadas nos três pilares centrais exigidos pela at
 
 | Arquivo | Descrição |
 | --- | --- |
+| `evidencias/performance-ifba-desktop.png` | Notas do Lighthouse do portal original em desktop. |
+| `evidencias/performance-ifba-mobile.png` | Notas do Lighthouse do portal original em celular. |
 | `evidencias/etapa2_desktop_1366x768.png` | Protótipo inicial da Etapa 2 em desktop (`1366×768`). |
 | `evidencias/etapa2_mobile_390x844.png` | Protótipo inicial da Etapa 2 em celular (`390×844`). |
 | `evidencias/etapa3_desktop_1366x768.png` | Redesign final da Etapa 3 — primeira tela desktop (`1366×768`) com VLibras ativo e bloco "O que você procura?". |
